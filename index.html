@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jairus Jimenez — AI Developer &amp; Full-Stack Engineer</title>
-  <meta name="description" content="Portfolio of Jairus Jimenez — AI Developer specializing in Computer Vision, Chatbots, MEAN stack, Python, Arduino, AWS, Azure, and Antigravity." />
+  <meta name="description" content="Portfolio of Jairus Jimenez — AI Developer specializing in Computer Vision, Chatbots, MEAN stack, Python, Rust/Tauri, Arduino, AWS, Azure, Antigravity, and AI video creation (@OzyReads)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -18,6 +18,7 @@
       --border: #d4d4d8;
       --accent: #0f62fe;
       --accent-fg: #ffffff;
+      --success: #15803d;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -28,6 +29,7 @@
         --border: #27272a;
         --accent: #3b82f6;
         --accent-fg: #ffffff;
+        --success: #22c55e;
       }
     }
     body {
@@ -51,26 +53,42 @@
       <!-- Editorial Header -->
       <header class="border-b border-[var(--border)] px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tech uppercase tracking-widest">
         <span class="font-bold">JAIRUS JIMENEZ — AI &amp; FULL-STACK</span>
-        <nav class="flex items-center gap-6">
-          <a href="#recent-projects" class="hover:underline">Recent Projects</a>
-          <a href="#github-archive" class="hover:underline">GitHub Archive</a>
-          <a href="#request-resume" class="hover:underline">Request Resume</a>
-          <a href="https://github.com/jairusjimenez" target="_blank" rel="noopener noreferrer" class="hover:underline text-[var(--accent)]">GitHub ↗</a>
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-5">
+          <a href="#recent-projects" class="hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Projects</a>
+          <a href="#ai-channels" class="hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">AI Video</a>
+          <a href="#github-activity" class="hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Activity</a>
+          <a href="#request-resume" class="hover:underline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">Resume</a>
+          <a href="https://github.com/jairusjimenez" target="_blank" rel="noopener noreferrer" class="hover:underline text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--accent)]">GitHub ↗</a>
         </nav>
       </header>
 
       <!-- Asymmetric Hero -->
       <section class="grid md:grid-cols-12 border-b border-[var(--border)]">
-        <div class="md:col-span-8 p-6 md:p-10 md:border-r border-[var(--border)] space-y-6">
-          <div class="font-mono-tech text-xs uppercase tracking-widest text-[var(--muted)]">
-            PORTFOLIO // AI DEVELOPER &amp; SYSTEMS ENGINEER
+        <div class="md:col-span-8 p-6 md:p-10 md:border-r border-[var(--border)] flex flex-col justify-between space-y-6">
+          <div class="space-y-6">
+            <!-- Live GitHub Pulse -->
+            <div class="inline-flex flex-wrap items-center gap-2.5 border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono-tech text-xs">
+              <span class="inline-block h-2 w-2 bg-[var(--success)] animate-pulse motion-reduce:animate-none"></span>
+              <span id="hero-pulse" class="text-[var(--muted)]">ACTIVE // SYNCING GITHUB PULSE...</span>
+            </div>
+
+            <h1 class="font-editorial text-4xl md:text-6xl font-black tracking-tighter leading-[0.92]">
+              Building intelligent systems, audio tools, and shipping in the open.
+            </h1>
+
+            <p class="text-base md:text-lg text-[var(--muted)] max-w-xl leading-relaxed">
+              AI developer &amp; full-stack engineer working across Computer Vision, Chatbots, MEAN stack, Python, Rust/Tauri, Arduino, AWS, and Azure—currently building software with <span class="text-[var(--fg)] underline decoration-[var(--accent)] underline-offset-4">Antigravity</span> and producing AI-assisted video content.
+            </p>
           </div>
-          <h1 class="font-editorial text-4xl md:text-6xl font-black tracking-tighter leading-[0.92]">
-            Building intelligent systems, full-stack apps, and shipping in the open.
-          </h1>
-          <p class="text-base md:text-lg text-[var(--muted)] max-w-xl leading-relaxed">
-            AI developer experienced in Computer Vision, Chatbots, MEAN stack, Python, Arduino, AWS, and Azure—currently building software with <span class="text-[var(--fg)] underline decoration-[var(--accent)] underline-offset-4">Antigravity</span>.
-          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2 font-mono-tech text-xs uppercase tracking-widest">
+            <a href="#github-activity" class="cursor-pointer px-4 py-2.5 border border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-fg)] transition-colors motion-reduce:transition-none">
+              Live GitHub Activity ↓
+            </a>
+            <a href="#request-resume" class="cursor-pointer px-4 py-2.5 border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--fg)] transition-colors motion-reduce:transition-none">
+              Request Resume →
+            </a>
+          </div>
         </div>
 
         <aside class="md:col-span-4 p-6 md:p-8 flex flex-col justify-between bg-[var(--bg)] space-y-6">
@@ -85,160 +103,256 @@
                 <dd class="font-bold text-[var(--accent)]">ANTIGRAVITY</dd>
               </div>
               <div class="flex justify-between border-b border-[var(--border)] pb-1">
-                <dt class="text-[var(--muted)]">AI_DOMAINS</dt>
-                <dd>CV · CHATBOTS</dd>
+                <dt class="text-[var(--muted)]">AI_&_MEDIA</dt>
+                <dd>CV · CHATBOTS · AI VIDEO</dd>
               </div>
               <div class="flex justify-between border-b border-[var(--border)] pb-1">
                 <dt class="text-[var(--muted)]">STACK</dt>
-                <dd>MEAN · PYTHON · ARDUINO</dd>
+                <dd>MEAN · PYTHON · RUST</dd>
               </div>
               <div class="flex justify-between border-b border-[var(--border)] pb-1">
-                <dt class="text-[var(--muted)]">CLOUD</dt>
-                <dd>AWS · AZURE</dd>
+                <dt class="text-[var(--muted)]">EDGE_CLOUD</dt>
+                <dd>ARDUINO · AWS · AZURE</dd>
               </div>
             </dl>
           </div>
-          <a href="#github-archive" class="block text-center w-full py-3 px-4 border border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)] font-mono-tech text-xs uppercase tracking-widest hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-[var(--accent-fg)] transition-colors motion-reduce:transition-none">
-            Browse GitHub Repos →
-          </a>
         </aside>
       </section>
 
-      <!-- 01: Service Center System -->
+      <!-- ========================================================= -->
+      <!-- 01: PROJECT HARP (FEATURED FULL-WIDTH + REAL SCREENSHOTS) -->
+      <!-- ========================================================= -->
       <section id="recent-projects" class="grid md:grid-cols-12 border-b border-[var(--border)]">
         <div class="md:col-span-5 p-6 md:p-8 flex flex-col justify-between md:border-r border-[var(--border)] space-y-5">
-          <div class="space-y-2">
+          <div class="space-y-3">
             <div class="flex items-center justify-between font-mono-tech text-xs">
-              <span class="uppercase tracking-widest text-[var(--accent)]">01 / SERVICE CENTER SYSTEM</span>
-              <span class="text-[var(--muted)]">ANGULAR 18</span>
+              <span class="uppercase tracking-widest text-[var(--accent)]">01 / PROJECT HARP</span>
+              <span class="text-[var(--muted)]">TAURI V2 · RUST</span>
             </div>
-            <h2 class="font-editorial text-2xl md:text-3xl font-bold tracking-tight">MMExpress — Service Center &amp; POS</h2>
+            <h2 class="font-editorial text-2xl md:text-3xl font-bold tracking-tight">Project Harp — Desktop Beat-Making Studio</h2>
             <p class="text-sm text-[var(--muted)] leading-relaxed">
-              Automobile service center Point of Sale terminal and Admin Dashboard with parts &amp; labor billing, 12% VAT, printable sales invoices &amp; quotations, low-stock alerts, vehicle/customer CRUD, and Chart.js revenue analytics.
+              A zero-clutter Digital Audio Workstation (DAW) built with Tauri v2, Rust Audio DSP (<code class="font-mono-tech text-xs">cpal</code> + <code class="font-mono-tech text-xs">rustysynth</code>), and React 19. Features a 60 fps multi-track timeline, 12-pad drum machine, 8-slot modular Rust FX rack, WASAPI mic recording, and local Demucs AI stem separation.
             </p>
           </div>
+
           <div class="space-y-3">
             <div class="flex flex-wrap gap-1.5 font-mono-tech text-xs">
-              <span class="px-2 py-0.5 border border-[var(--border)]">Angular 18</span>
-              <span class="px-2 py-0.5 border border-[var(--border)]">Tailwind CSS</span>
-              <span class="px-2 py-0.5 border border-[var(--border)]">Chart.js</span>
-              <span class="px-2 py-0.5 border border-[var(--border)]">JWT Auth</span>
+              <span class="px-2 py-0.5 border border-[var(--border)]">Tauri v2</span>
+              <span class="px-2 py-0.5 border border-[var(--border)]">Rust DSP</span>
+              <span class="px-2 py-0.5 border border-[var(--border)]">React 19</span>
+              <span class="px-2 py-0.5 border border-[var(--border)]">AI Stems (Demucs)</span>
             </div>
             <div class="font-mono-tech text-xs pt-1">
-              <a href="https://github.com/jairusjimenez/service-center-system" target="_blank" rel="noopener noreferrer" class="underline">GitHub Repo ↗</a>
+              <a href="https://github.com/jairusjimenez/project-harp" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--accent)]">GitHub Repo ↗</a>
             </div>
           </div>
         </div>
 
-        <div id="preview-service-center" class="md:col-span-7 p-6 md:p-8 bg-[var(--bg)] hairline-grid flex items-center justify-center">
+        <!-- Real Screenshot Switcher -->
+        <div class="md:col-span-7 p-6 md:p-8 bg-[var(--bg)] hairline-grid flex items-center justify-center">
           <div class="w-full border border-[var(--fg)] bg-[var(--card)]">
-            <div class="flex items-center justify-between px-3 py-1.5 border-b border-[var(--border)] font-mono-tech text-[11px] text-[var(--muted)]">
-              <span>mm-express-ui // /home</span>
-              <span>POS &amp; REVENUE ANALYTICS</span>
-            </div>
-            <div class="p-4 space-y-3">
-              <div class="grid grid-cols-3 gap-2 font-mono-tech text-xs">
-                <div class="border border-[var(--border)] bg-[var(--bg)] p-2.5">
-                  <div class="text-[10px] text-[var(--muted)]">GROSS SALES</div>
-                  <div class="text-sm font-bold text-[var(--accent)] mt-0.5">₱48,920.00</div>
-                </div>
-                <div class="border border-[var(--border)] bg-[var(--bg)] p-2.5">
-                  <div class="text-[10px] text-[var(--muted)]">TRANSACTIONS</div>
-                  <div class="text-sm font-bold mt-0.5">34</div>
-                </div>
-                <div class="border border-[var(--border)] bg-[var(--bg)] p-2.5">
-                  <div class="text-[10px] text-[var(--muted)]">LOW STOCK</div>
-                  <div class="text-sm font-bold mt-0.5">4 ITEMS</div>
-                </div>
-              </div>
-              <div class="border border-[var(--border)] bg-[var(--bg)] p-3 flex items-end gap-2 h-20">
-                <div class="w-1/6 h-8 bg-[var(--accent)]/40"></div>
-                <div class="w-1/6 h-12 bg-[var(--accent)]/70"></div>
-                <div class="w-1/6 h-10 bg-[var(--accent)]/50"></div>
-                <div class="w-1/6 h-14 bg-[var(--accent)]"></div>
-                <div class="w-1/6 h-9 bg-[var(--accent)]/60"></div>
-                <div class="w-1/6 h-11 bg-[var(--accent)]/80"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-[var(--border)] font-mono-tech text-[11px]">
+              <span id="harp-caption" class="text-[var(--muted)]">docs/screenshots/studio-melodic.png</span>
+              <div class="flex gap-1">
+                <button type="button" onclick="setHarpView('melodic')" id="harp-btn-melodic" class="harp-btn cursor-pointer px-2 py-0.5 border border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)]">Studio</button>
+                <button type="button" onclick="setHarpView('drums')" id="harp-btn-drums" class="harp-btn cursor-pointer px-2 py-0.5 border border-[var(--border)]">Drums</button>
+                <button type="button" onclick="setHarpView('fx')" id="harp-btn-fx" class="harp-btn cursor-pointer px-2 py-0.5 border border-[var(--border)]">FX Rack</button>
               </div>
             </div>
+            <img id="harp-img" src="assets/harp/studio-melodic.png" alt="Project Harp Studio Screenshot" class="w-full h-auto block" />
           </div>
         </div>
       </section>
 
-      <!-- 02 & 03: Tower VTT & WHO CGS BMI -->
+      <!-- ========================================================= -->
+      <!-- 02 & 03: DND COMPANION APP & AUTO SERVICE SYSTEM          -->
+      <!-- ========================================================= -->
       <section class="grid md:grid-cols-2 border-b border-[var(--border)]">
-        <article class="p-6 md:p-8 border-b md:border-b-0 md:border-r border-[var(--border)] space-y-4 flex flex-col justify-between">
+        <!-- 02: DnD Companion App -->
+        <article class="p-6 md:p-8 border-b md:border-b-0 md:border-r border-[var(--border)] space-y-5 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center justify-between font-mono-tech text-xs">
-              <span class="uppercase tracking-widest text-[var(--accent)]">02 / TOWER D&amp;D COMPANION</span>
+              <span class="uppercase tracking-widest text-[var(--accent)]">02 / DND COMPANION APP</span>
               <span class="text-[var(--muted)]">NODE.JS · SSE</span>
             </div>
-            <div id="preview-tower-vtt" class="border border-[var(--border)] bg-[var(--bg)] p-3 font-mono-tech text-xs space-y-2">
-              <div class="flex justify-between text-[10px] text-[var(--muted)] border-b border-[var(--border)] pb-1">
+
+            <!-- Interactive Mini Dice & System Log -->
+            <div class="border border-[var(--border)] bg-[var(--bg)] p-3 font-mono-tech text-xs space-y-2">
+              <div class="flex items-center justify-between text-[10px] text-[var(--muted)] border-b border-[var(--border)] pb-1.5">
                 <span>tower-dnd-companion-app // FLOOR 3F</span>
-                <span>● SSE LIVE</span>
+                <span class="text-[var(--success)]">● SSE LIVE</span>
               </div>
-              <div class="p-2 border border-[var(--border)] bg-[var(--card)] space-y-1">
-                <div class="text-[var(--accent)]">[SYSTEM] Reactive Counter-Combat Ready</div>
-                <div class="text-[var(--muted)]">Vertical Tower Map · d2–d100 · AI Character Art</div>
+              <div class="p-2.5 border border-[var(--border)] bg-[var(--card)] space-y-2">
+                <div id="vtt-log" class="text-[var(--accent)]">[SYSTEM] Reactive Counter-Combat Ready. Roll a die:</div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="rollVttDie(20)" class="cursor-pointer px-2.5 py-1 border border-[var(--border)] hover:border-[var(--accent)] text-[11px]">Roll d20</button>
+                  <button type="button" onclick="rollVttDie(100)" class="cursor-pointer px-2.5 py-1 border border-[var(--border)] hover:border-[var(--accent)] text-[11px]">Roll d100</button>
+                  <span id="vtt-roll-result" class="ml-auto text-[11px] text-[var(--muted)]">Result: —</span>
+                </div>
               </div>
             </div>
+
             <div class="space-y-2">
-              <h3 class="font-editorial text-2xl font-bold">Tower System VTT (D&amp;D Companion)</h3>
+              <h3 class="font-editorial text-2xl font-bold">Tower System VTT — DnD Companion</h3>
               <p class="text-sm text-[var(--muted)] leading-relaxed">
-                Mobile-friendly, real-time D&amp;D &amp; Korean Manhwa Tower RPG companion web app with separate DM and Player portals, Server-Sent Events (SSE), custom formula evaluator, reactive counter-combat, vertical Tower map canvas, dice up to d100, and prompt-driven AI character art.
+                Real-time D&amp;D &amp; Korean Manhwa Tower RPG companion web app with separate DM and Player portals, Server-Sent Events (SSE), custom formula evaluator, reactive counter-combat, vertical Tower map canvas, dice up to d100, and Gemini Imagen AI character art.
               </p>
             </div>
           </div>
+
           <div class="flex items-center justify-between pt-2 font-mono-tech text-xs">
             <span class="text-[var(--muted)]">Node.js · SSE · Canvas · Gemini Imagen</span>
-            <a href="https://github.com/jairusjimenez/tower-dnd-companion-app" target="_blank" rel="noopener noreferrer" class="underline">GitHub Repo ↗</a>
+            <a href="https://github.com/jairusjimenez/tower-dnd-companion-app" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--accent)]">GitHub Repo ↗</a>
           </div>
         </article>
 
-        <article class="p-6 md:p-8 space-y-4 flex flex-col justify-between">
+        <!-- 03: Auto Service System -->
+        <article class="p-6 md:p-8 space-y-5 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center justify-between font-mono-tech text-xs">
-              <span class="uppercase tracking-widest text-[var(--accent)]">03 / CLINICAL GROWTH TOOL</span>
-              <span class="text-[var(--muted)]">HTML5 · SVG</span>
+              <span class="uppercase tracking-widest text-[var(--accent)]">03 / AUTO SERVICE SYSTEM</span>
+              <span class="text-[var(--muted)]">ANGULAR 18 · CHART.JS</span>
             </div>
-            <div id="preview-who-bmi" class="border border-[var(--border)] bg-[var(--bg)] p-3 font-mono-tech text-xs space-y-2">
-              <div class="flex justify-between text-[10px] text-[var(--muted)] border-b border-[var(--border)] pb-1">
-                <span>who-cgs-bmi-calculator // LMS Z-SCORE</span>
-                <span class="text-[var(--accent)]">0–60m · 5–19y · 19+y</span>
+
+            <!-- Interactive POS / Analytics Toggle -->
+            <div class="border border-[var(--border)] bg-[var(--bg)] p-3 font-mono-tech text-xs space-y-2.5">
+              <div class="flex items-center justify-between text-[10px] text-[var(--muted)] border-b border-[var(--border)] pb-1.5">
+                <span>service-center-system // MMEXPRESS</span>
+                <div class="flex gap-1">
+                  <button type="button" onclick="setPosMode('sales')" id="pos-btn-sales" class="pos-btn cursor-pointer px-2 py-0.5 border border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)]">Sales</button>
+                  <button type="button" onclick="setPosMode('parts')" id="pos-btn-parts" class="pos-btn cursor-pointer px-2 py-0.5 border border-[var(--border)]">Parts &amp; Labor</button>
+                </div>
               </div>
-              <svg viewBox="0 0 240 50" class="w-full h-12 bg-[var(--card)] border border-[var(--border)]">
-                <path d="M 10 42 Q 120 26 230 12" fill="none" stroke="var(--accent)" stroke-width="2" />
-                <circle cx="120" cy="27" r="3" fill="var(--accent)" />
-              </svg>
+              <div id="pos-preview-body" class="grid grid-cols-3 gap-2">
+                <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+                  <div class="text-[10px] text-[var(--muted)]">GROSS SALES</div>
+                  <div class="text-xs font-bold text-[var(--accent)] mt-0.5">₱48,920</div>
+                </div>
+                <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+                  <div class="text-[10px] text-[var(--muted)]">ORDERS</div>
+                  <div class="text-xs font-bold mt-0.5">34</div>
+                </div>
+                <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+                  <div class="text-[10px] text-[var(--muted)]">VAT RATE</div>
+                  <div class="text-xs font-bold mt-0.5">12%</div>
+                </div>
+              </div>
             </div>
+
             <div class="space-y-2">
-              <h3 class="font-editorial text-2xl font-bold">WHO CGS BMI &amp; Growth Calculator</h3>
+              <h3 class="font-editorial text-2xl font-bold">MMExpress — Auto Service System</h3>
               <p class="text-sm text-[var(--muted)] leading-relaxed">
-                Responsive, zero-dependency clinical web app computing BMI, BMI-for-Age, and Height-for-Age Z-scores and percentiles across all ages (WHO CGS 0–5y, WHO 2007 5–19y, Adult 19+y) with LMS Box-Cox interpolation and interactive SVG growth curves.
+                Automobile service center Point of Sale terminal and Admin Dashboard with parts &amp; labor billing, 12% VAT, printable sales invoices &amp; quotations, low-stock alerts, vehicle/customer CRUD, JWT role-based access, and Chart.js revenue analytics.
               </p>
             </div>
           </div>
+
           <div class="flex items-center justify-between pt-2 font-mono-tech text-xs">
-            <span class="text-[var(--muted)]">JavaScript · SVG · WHO LMS</span>
-            <a href="https://github.com/jairusjimenez/who-cgs-bmi-calculator" target="_blank" rel="noopener noreferrer" class="underline">GitHub Repo ↗</a>
+            <span class="text-[var(--muted)]">Angular 18 · Tailwind · Chart.js</span>
+            <a href="https://github.com/jairusjimenez/service-center-system" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--accent)]">GitHub Repo ↗</a>
           </div>
         </article>
       </section>
 
-      <!-- Live GitHub Repository Archive -->
-      <section id="github-archive" class="p-6 md:p-8 space-y-4 border-b border-[var(--border)]">
-        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
-          <div>
-            <div class="font-mono-tech text-xs uppercase tracking-widest text-[var(--accent)]">GITHUB_ARCHIVE // @jairusjimenez</div>
-            <h2 class="font-editorial text-2xl font-bold">Recent GitHub Repositories</h2>
-          </div>
-          <a href="https://github.com/jairusjimenez?tab=repositories" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs underline">
-            View All on GitHub ↗
-          </a>
+      <!-- ========================================================= -->
+      <!-- AI VIDEO & CONTENT CHANNELS (@OzyReads)                   -->
+      <!-- ========================================================= -->
+      <section id="ai-channels" class="grid md:grid-cols-12 border-b border-[var(--border)]">
+        <div class="md:col-span-5 p-6 md:p-8 md:border-r border-[var(--border)] space-y-3">
+          <div class="font-mono-tech text-xs uppercase tracking-widest text-[var(--accent)]">AI_CONTENT_STUDIO // @OzyReads</div>
+          <h2 class="font-editorial text-2xl md:text-3xl font-bold tracking-tight">AI-Powered Video Creation</h2>
+          <p class="text-sm text-[var(--muted)] leading-relaxed">
+            Beyond software engineering, I also produce short-form and long-form videos using modern AI tools—combining generative scripts, AI voiceovers, and automated visual pipelines.
+          </p>
         </div>
 
-        <div id="repo-list" class="divide-y divide-[var(--border)] font-mono-tech text-xs">
-          <div class="py-4 text-[var(--muted)]">Loading repositories from GitHub (@jairusjimenez)...</div>
+        <div class="md:col-span-7 p-6 md:p-8 bg-[var(--bg)] grid sm:grid-cols-2 gap-4 items-stretch">
+          <!-- YouTube Card -->
+          <a href="https://www.youtube.com/@OzyReads" target="_blank" rel="noopener noreferrer" class="group border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between space-y-4 hover:border-[var(--fg)] transition-colors motion-reduce:transition-none">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-xs uppercase tracking-widest text-[var(--muted)]">YouTube</span>
+              <svg class="h-5 w-5 text-[var(--fg)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-editorial text-xl font-bold">@OzyReads</div>
+              <p class="text-xs text-[var(--muted)] mt-1">AI-assisted storytelling &amp; video production on YouTube.</p>
+            </div>
+            <div class="font-mono-tech text-xs text-[var(--accent)] group-hover:underline">Watch Channel ↗</div>
+          </a>
+
+          <!-- TikTok Card -->
+          <a href="https://www.tiktok.com/@ozy.reads" target="_blank" rel="noopener noreferrer" class="group border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between space-y-4 hover:border-[var(--fg)] transition-colors motion-reduce:transition-none">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-xs uppercase tracking-widest text-[var(--muted)]">TikTok</span>
+              <svg class="h-5 w-5 text-[var(--fg)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.7a8.18 8.18 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.13z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-editorial text-xl font-bold">@ozy.reads</div>
+              <p class="text-xs text-[var(--muted)] mt-1">Short-form AI video edits, narration, and creative clips.</p>
+            </div>
+            <div class="font-mono-tech text-xs text-[var(--accent)] group-hover:underline">View TikTok ↗</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LIVE GITHUB ACTIVITY TRACKER & REPO ARCHIVE               -->
+      <!-- ========================================================= -->
+      <section id="github-activity" class="p-6 md:p-8 space-y-8 border-b border-[var(--border)]">
+        <!-- Activity Tracker Header -->
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <div>
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-[var(--accent)]">GITHUB_ACTIVITY_TRACKER // @jairusjimenez</div>
+            <h2 class="font-editorial text-2xl md:text-3xl font-bold">Live Coding Activity &amp; Contributions</h2>
+          </div>
+          <div id="contrib-total" class="font-mono-tech text-xs text-[var(--muted)]">Loading yearly contributions...</div>
+        </div>
+
+        <!-- 52-Week Contribution Heatmap -->
+        <div class="border border-[var(--border)] bg-[var(--bg)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs text-[var(--muted)]">
+            <span>52-WEEK CONTRIBUTION GRID</span>
+            <div class="flex items-center gap-1.5">
+              <span>Less</span>
+              <span class="h-2.5 w-2.5 border border-[var(--border)] bg-[var(--card)]"></span>
+              <span class="h-2.5 w-2.5 bg-[var(--accent)]/30"></span>
+              <span class="h-2.5 w-2.5 bg-[var(--accent)]/60"></span>
+              <span class="h-2.5 w-2.5 bg-[var(--accent)]"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div id="contrib-grid" class="overflow-x-auto pb-1">
+            <div class="font-mono-tech text-xs text-[var(--muted)] py-4">Fetching contribution graph...</div>
+          </div>
+        </div>
+
+        <!-- Recent Commits / Events Feed -->
+        <div class="space-y-3">
+          <div class="font-mono-tech text-xs uppercase tracking-widest text-[var(--muted)]">Recent Public GitHub Activity</div>
+          <div id="activity-feed" class="divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--bg)] font-mono-tech text-xs">
+            <div class="p-3 text-[var(--muted)]">Loading recent pushes...</div>
+          </div>
+        </div>
+
+        <!-- Filterable Repo Archive -->
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="font-mono-tech text-xs uppercase tracking-widest text-[var(--muted)]">Recent Repositories</div>
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-xs">
+              <button type="button" onclick="filterRepos('all')" class="repo-filter cursor-pointer px-2.5 py-1 border border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)]" data-lang="all">ALL</button>
+              <button type="button" onclick="filterRepos('js')" class="repo-filter cursor-pointer px-2.5 py-1 border border-[var(--border)]" data-lang="js">TS / JS</button>
+              <button type="button" onclick="filterRepos('Rust')" class="repo-filter cursor-pointer px-2.5 py-1 border border-[var(--border)]" data-lang="Rust">RUST</button>
+              <button type="button" onclick="filterRepos('Ruby')" class="repo-filter cursor-pointer px-2.5 py-1 border border-[var(--border)]" data-lang="Ruby">RUBY</button>
+            </div>
+          </div>
+
+          <div id="repo-list" class="divide-y divide-[var(--border)] font-mono-tech text-xs border-t border-[var(--border)]">
+            <div class="py-4 text-[var(--muted)]">Loading repositories from GitHub (@jairusjimenez)...</div>
+          </div>
         </div>
       </section>
 
@@ -305,23 +419,171 @@
   </div>
 
   <script>
+    // 1. Project Harp Screenshot Switcher
+    const harpViews = {
+      melodic: { src: 'assets/harp/studio-melodic.png', caption: 'docs/screenshots/studio-melodic.png' },
+      drums: { src: 'assets/harp/studio-drums.png', caption: 'docs/screenshots/studio-drums.png' },
+      fx: { src: 'assets/harp/studio-fx.png', caption: 'docs/screenshots/studio-fx.png' }
+    };
+    function setHarpView(key) {
+      const view = harpViews[key];
+      document.getElementById('harp-img').src = view.src;
+      document.getElementById('harp-caption').textContent = view.caption;
+      document.querySelectorAll('.harp-btn').forEach(btn => {
+        btn.classList.remove('border-[var(--fg)]', 'bg-[var(--fg)]', 'text-[var(--bg)]');
+        btn.classList.add('border-[var(--border)]');
+      });
+      const active = document.getElementById('harp-btn-' + key);
+      active.classList.add('border-[var(--fg)]', 'bg-[var(--fg)]', 'text-[var(--bg)]');
+      active.classList.remove('border-[var(--border)]');
+    }
+
+    // 2. Tower VTT Interactive Mini Dice Roller
+    function rollVttDie(sides) {
+      const roll = Math.floor(Math.random() * sides) + 1;
+      const crit = roll === sides ? ' (CRITICAL!)' : roll === 1 ? ' (FUMBLE!)' : '';
+      document.getElementById('vtt-log').textContent = `[SYSTEM] Player rolled 1d${sides} → ${roll}${crit}`;
+      document.getElementById('vtt-roll-result').textContent = `Result: ${roll}/${sides}`;
+    }
+
+    // 3. MMExpress Interactive Preview Mode
+    function setPosMode(mode) {
+      document.querySelectorAll('.pos-btn').forEach(btn => {
+        btn.classList.remove('border-[var(--fg)]', 'bg-[var(--fg)]', 'text-[var(--bg)]');
+        btn.classList.add('border-[var(--border)]');
+      });
+      const active = document.getElementById('pos-btn-' + mode);
+      active.classList.add('border-[var(--fg)]', 'bg-[var(--fg)]', 'text-[var(--bg)]');
+      active.classList.remove('border-[var(--border)]');
+
+      const body = document.getElementById('pos-preview-body');
+      if (mode === 'sales') {
+        body.innerHTML = `
+          <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+            <div class="text-[10px] text-[var(--muted)]">GROSS SALES</div>
+            <div class="text-xs font-bold text-[var(--accent)] mt-0.5">₱48,920</div>
+          </div>
+          <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+            <div class="text-[10px] text-[var(--muted)]">ORDERS</div>
+            <div class="text-xs font-bold mt-0.5">34</div>
+          </div>
+          <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+            <div class="text-[10px] text-[var(--muted)]">VAT RATE</div>
+            <div class="text-xs font-bold mt-0.5">12%</div>
+          </div>`;
+      } else {
+        body.innerHTML = `
+          <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+            <div class="text-[10px] text-[var(--muted)]">PMS LABOR</div>
+            <div class="text-xs font-bold text-[var(--accent)] mt-0.5">₱18,400</div>
+          </div>
+          <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+            <div class="text-[10px] text-[var(--muted)]">PARTS MARKUP</div>
+            <div class="text-xs font-bold mt-0.5">₱12,150</div>
+          </div>
+          <div class="border border-[var(--border)] bg-[var(--card)] p-2">
+            <div class="text-[10px] text-[var(--muted)]">LOW STOCK</div>
+            <div class="text-xs font-bold mt-0.5">4 ITEMS</div>
+          </div>`;
+      }
+    }
+
+    // Helper: relative time
+    function timeAgo(iso) {
+      const diff = Math.max(0, Date.now() - new Date(iso).getTime());
+      const mins = Math.floor(diff / 60000);
+      if (mins < 60) return `${Math.max(1, mins)}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      if (days < 30) return `${days}d ago`;
+      return `${Math.floor(days / 30)}mo ago`;
+    }
+
+    // 4. Live GitHub Activity Tracker (Events + Hero Pulse)
+    async function loadGitHubActivity() {
+      const pulseEl = document.getElementById('hero-pulse');
+      const feedEl = document.getElementById('activity-feed');
+      try {
+        const res = await fetch('https://api.github.com/users/jairusjimenez/events/public?per_page=10');
+        if (!res.ok) throw new Error('Events API error');
+        const events = await res.json();
+        if (!Array.isArray(events) || events.length === 0) throw new Error('No events');
+
+        const latest = events[0];
+        const latestRepo = latest.repo.name.replace('jairusjimenez/', '');
+        pulseEl.textContent = `ACTIVE // LAST PUSH: ${latestRepo} (${timeAgo(latest.created_at)})`;
+
+        const interesting = events.filter(e => ['PushEvent', 'CreateEvent', 'PullRequestEvent'].includes(e.type)).slice(0, 6);
+        feedEl.innerHTML = interesting.map(e => {
+          const repoName = e.repo.name.replace('jairusjimenez/', '');
+          let action = e.type.replace('Event', '');
+          if (e.type === 'PushEvent') {
+            const count = e.payload?.commits?.length || 1;
+            action = `Pushed ${count} commit${count > 1 ? 's' : ''} to`;
+          } else if (e.type === 'CreateEvent') {
+            action = `Created ${e.payload?.ref_type || 'repo'} in`;
+          }
+          return `
+            <div class="p-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[var(--muted)]">${action}</span>
+                <a href="https://github.com/${e.repo.name}" target="_blank" rel="noopener noreferrer" class="font-bold underline hover:text-[var(--accent)] ml-1">${repoName}</a>
+              </div>
+              <span class="text-[var(--muted)]">${timeAgo(e.created_at)}</span>
+            </div>
+          `;
+        }).join('');
+      } catch {
+        pulseEl.textContent = 'ACTIVE // BUILDING ON GITHUB (@jairusjimenez)';
+        feedEl.innerHTML = `<div class="p-3 text-[var(--muted)]">Live activity feed temporarily unavailable. <a href="https://github.com/jairusjimenez" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent)]">View @jairusjimenez on GitHub ↗</a></div>`;
+      }
+    }
+
+    // 5. 52-Week Contribution Heatmap
+    async function loadContributionHeatmap() {
+      const gridEl = document.getElementById('contrib-grid');
+      const totalEl = document.getElementById('contrib-total');
+      try {
+        const res = await fetch('https://github-contributions-api.jogruber.de/v4/jairusjimenez?y=last');
+        if (!res.ok) throw new Error('Contrib API error');
+        const data = await res.json();
+        const total = data.total?.lastYear ?? 0;
+        totalEl.textContent = `${total} contributions in the last year`;
+
+        const days = data.contributions || [];
+        const levelClasses = [
+          'bg-[var(--card)] border border-[var(--border)]/60',
+          'bg-[var(--accent)]/30',
+          'bg-[var(--accent)]/55',
+          'bg-[var(--accent)]/80',
+          'bg-[var(--accent)]'
+        ];
+
+        // Group into 7-day columns
+        let weeksHtml = '<div class="inline-grid grid-flow-col grid-rows-7 gap-1">';
+        for (const d of days) {
+          const cls = levelClasses[Math.min(4, d.level || 0)];
+          weeksHtml += `<div class="h-2.5 w-2.5 ${cls}" title="${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}"></div>`;
+        }
+        weeksHtml += '</div>';
+        gridEl.innerHTML = weeksHtml;
+      } catch {
+        totalEl.textContent = 'GitHub @jairusjimenez';
+        gridEl.innerHTML = `<div class="font-mono-tech text-xs text-[var(--muted)] py-2">Contribution graph unavailable right now. <a href="https://github.com/jairusjimenez" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent)]">View on GitHub ↗</a></div>`;
+      }
+    }
+
+    // 6. Filterable GitHub Repositories
+    let allRepos = [];
     async function loadGitHubRepos() {
       const container = document.getElementById('repo-list');
       try {
-        const res = await fetch('https://api.github.com/users/jairusjimenez/repos?sort=updated&per_page=10');
+        const res = await fetch('https://api.github.com/users/jairusjimenez/repos?sort=updated&per_page=12');
         if (!res.ok) throw new Error('GitHub API error');
-        const repos = await res.json();
-        if (!Array.isArray(repos) || repos.length === 0) throw new Error('No public repos');
-
-        container.innerHTML = repos.map(r => `
-          <div class="py-3.5 grid md:grid-cols-12 gap-2 items-center">
-            <span class="md:col-span-4 font-bold text-sm">${r.name}</span>
-            <span class="md:col-span-5 text-[var(--muted)]">${r.description || 'No description provided.'}</span>
-            <span class="md:col-span-2 text-[var(--muted)]">${r.language || 'Code'} · ★ ${r.stargazers_count}</span>
-            <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="md:col-span-1 md:text-right underline text-[var(--accent)]">Repo ↗</a>
-          </div>
-        `).join('');
-      } catch (err) {
+        allRepos = await res.json();
+        renderRepos('all');
+      } catch {
         container.innerHTML = `
           <div class="py-4 text-[var(--muted)]">
             Unable to load live GitHub feed right now. <a href="https://github.com/jairusjimenez?tab=repositories" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent)]">Browse @jairusjimenez on GitHub ↗</a>
@@ -329,38 +591,42 @@
         `;
       }
     }
-    loadGitHubRepos();
 
-    // Auto-load README images if any are added to the GitHub READMEs later
-    async function syncReadmeImages() {
-      const targets = [
-        { repo: 'service-center-system', elId: 'preview-service-center' },
-        { repo: 'tower-dnd-companion-app', elId: 'preview-tower-vtt' },
-        { repo: 'who-cgs-bmi-calculator', elId: 'preview-who-bmi' }
-      ];
-      for (const t of targets) {
-        try {
-          const res = await fetch(`https://raw.githubusercontent.com/jairusjimenez/${t.repo}/main/README.md`);
-          if (!res.ok) continue;
-          const md = await res.text();
-          const match = md.match(/!\[([^\]]*)\]\(([^)\s]+)\)/);
-          if (!match) continue;
-          let src = match[2];
-          if (!/^https?:\/\//i.test(src)) {
-            src = `https://raw.githubusercontent.com/jairusjimenez/${t.repo}/main/${src.replace(/^\.?\//, '')}`;
-          }
-          const container = document.getElementById(t.elId);
-          if (container) {
-            container.innerHTML = `<img src="${src}" alt="${match[1] || t.repo}" class="w-full h-auto block border border-[var(--border)]" />`;
-          }
-        } catch {
-          // Keep built-in UI preview fallback
-        }
+    function renderRepos(filter) {
+      const container = document.getElementById('repo-list');
+      const filtered = allRepos.filter(r => {
+        if (filter === 'all') return true;
+        if (filter === 'js') return r.language === 'TypeScript' || r.language === 'JavaScript' || r.language === 'HTML';
+        return r.language === filter;
+      });
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-4 text-[var(--muted)]">No repositories match this filter.</div>`;
+        return;
       }
+      container.innerHTML = filtered.map(r => `
+        <div class="py-3.5 grid md:grid-cols-12 gap-2 items-center">
+          <span class="md:col-span-4 font-bold text-sm">${r.name}</span>
+          <span class="md:col-span-4 text-[var(--muted)]">${r.description || 'Active repository on GitHub.'}</span>
+          <span class="md:col-span-3 text-[var(--muted)]">${r.language || 'Code'} · ★ ${r.stargazers_count} · ${timeAgo(r.pushed_at)}</span>
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="md:col-span-1 md:text-right underline text-[var(--accent)]">Repo ↗</a>
+        </div>
+      `).join('');
     }
-    syncReadmeImages();
 
-    // Resume request handler (uses optional Formspree/Web3Forms endpoint, or opens pre-filled email)
+    function filterRepos(lang) {
+      document.querySelectorAll('.repo-filter').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.classList.add('border-[var(--fg)]', 'bg-[var(--fg)]', 'text-[var(--bg)]');
+          btn.classList.remove('border-[var(--border)]');
+        } else {
+          btn.classList.remove('border-[var(--fg)]', 'bg-[var(--fg)]', 'text-[var(--bg)]');
+          btn.classList.add('border-[var(--border)]');
+        }
+      });
+      renderRepos(lang);
+    }
+
+    // 7. Resume Request Form
     const RESUME_OWNER_EMAIL = 'jairusjimenez@live.com';
     const RESUME_FORM_ENDPOINT = '';
 
@@ -413,6 +679,11 @@
         resumeStatus.textContent = 'Clipboard unavailable — please use Send Resume Request.';
       }
     });
+
+    // Initialize live GitHub sections
+    loadGitHubActivity();
+    loadContributionHeatmap();
+    loadGitHubRepos();
   </script>
 </body>
 </html>
