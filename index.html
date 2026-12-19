@@ -59,7 +59,7 @@
   <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[#090d16]/85 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5 font-display font-bold tracking-tight text-base">
-        <span class="h-8 w-8 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-400 flex items-center justify-center font-mono text-xs">JJ</span>
+        <img src="assets/profile.jpg" alt="Jairus Jimenez" class="h-8 w-8 rounded-lg border border-sky-400/40 object-cover block" />
         <span>Jairus Jimenez</span>
       </a>
 
@@ -81,50 +81,60 @@
     <!-- ========================================================= -->
     <!-- COMPACT HERO (PUTS FEATURED WORKS ABOVE THE FOLD)         -->
     <!-- ========================================================= -->
-    <section class="space-y-5 border-b border-[var(--border)] pb-8">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Live GitHub Pulse Pill -->
-        <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-mono text-emerald-300">
-          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none"></span>
-          <span id="hero-pulse">ACTIVE // SYNCING GITHUB PULSE...</span>
+    <section class="border-b border-[var(--border)] pb-8">
+      <div class="flex flex-col lg:flex-row lg:items-stretch justify-between gap-6">
+        <!-- Left: Live Pulse, Headline, Pitch & Tech Pills -->
+        <div class="flex flex-col justify-between space-y-5 max-w-3xl">
+          <div class="space-y-4">
+            <!-- Live GitHub Pulse Pill -->
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-mono text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none"></span>
+              <span id="hero-pulse">ACTIVE // SYNCING GITHUB PULSE...</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08]">
+                AI Developer &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-violet-400">Full-Stack Engineer</span> shipping real products.
+              </h1>
+              <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                Building <strong class="text-slate-100">Computer Vision</strong>, <strong class="text-slate-100">Chatbots</strong>, <strong class="text-slate-100">MEAN / Python / Rust</strong> apps, and <strong class="text-slate-100">Arduino + AWS/Azure</strong> systems with <span class="text-sky-400 font-medium">Antigravity</span>—plus AI-powered videos at <span class="text-violet-300 font-medium">@OzyReads</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Compact Tech Stack Pills -->
+          <div class="flex flex-wrap gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-sky-300">Computer Vision</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-sky-300">Chatbots &amp; LLMs</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">MEAN Stack</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">Rust / Tauri</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">Arduino</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">AWS &amp; Azure</span>
+            <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-emerald-500/40 text-emerald-300">Antigravity IDE</span>
+          </div>
         </div>
 
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-mono text-emerald-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          Open to AI &amp; Full-Stack Roles
-        </span>
-      </div>
+        <!-- Right: Status Pill, Centered Compact Portrait, and CTAs -->
+        <div class="flex flex-col items-start lg:items-center justify-between gap-4 shrink-0">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-mono text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Open to AI &amp; Full-Stack Roles
+          </span>
 
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="space-y-3 max-w-3xl">
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08]">
-            AI Developer &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-violet-400">Full-Stack Engineer</span> shipping real products.
-          </h1>
-          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-            Building <strong class="text-slate-100">Computer Vision</strong>, <strong class="text-slate-100">Chatbots</strong>, <strong class="text-slate-100">MEAN / Python / Rust</strong> apps, and <strong class="text-slate-100">Arduino + AWS/Azure</strong> systems with <span class="text-sky-400 font-medium">Antigravity</span>—plus AI-powered videos at <span class="text-violet-300 font-medium">@OzyReads</span>.
-          </p>
+          <div class="w-24 sm:w-28 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-lg">
+            <img src="assets/profile.jpg" alt="Jairus Jimenez" class="w-full h-auto block" />
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <a href="#recent-projects" class="cursor-pointer px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition-colors motion-reduce:transition-none">
+              Featured Works ↓
+            </a>
+            <a href="https://github.com/jairusjimenez" target="_blank" rel="noopener noreferrer" class="cursor-pointer px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-sky-400/60 text-xs sm:text-sm font-semibold transition-colors motion-reduce:transition-none">
+              GitHub ↗
+            </a>
+          </div>
         </div>
-
-        <div class="flex flex-wrap gap-2.5 shrink-0">
-          <a href="#recent-projects" class="cursor-pointer px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition-colors motion-reduce:transition-none">
-            Featured Works ↓
-          </a>
-          <a href="https://github.com/jairusjimenez" target="_blank" rel="noopener noreferrer" class="cursor-pointer px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-sky-400/60 text-xs sm:text-sm font-semibold transition-colors motion-reduce:transition-none">
-            GitHub ↗
-          </a>
-        </div>
-      </div>
-
-      <!-- Compact Tech Stack Pills -->
-      <div class="flex flex-wrap gap-2 font-mono text-xs">
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-sky-300">Computer Vision</span>
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-sky-300">Chatbots &amp; LLMs</span>
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">MEAN Stack</span>
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">Python</span>
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">Rust / Tauri</span>
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">Arduino</span>
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-slate-200">AWS &amp; Azure</span>
-        <span class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-emerald-500/40 text-emerald-300">Antigravity IDE</span>
       </div>
     </section>
 
