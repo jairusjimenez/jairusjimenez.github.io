@@ -312,10 +312,10 @@
           <div id="contrib-total" class="font-mono-tech text-xs text-[var(--muted)]">Loading yearly contributions...</div>
         </div>
 
-        <!-- 52-Week Contribution Heatmap -->
+        <!-- Active Months Contribution Heatmap -->
         <div class="border border-[var(--border)] bg-[var(--bg)] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs text-[var(--muted)]">
-            <span>52-WEEK CONTRIBUTION GRID</span>
+            <span>ACTIVE CONTRIBUTION MONTHS</span>
             <div class="flex items-center gap-1.5">
               <span>Less</span>
               <span class="h-2.5 w-2.5 border border-[var(--border)] bg-[var(--card)]"></span>
@@ -540,7 +540,7 @@
       }
     }
 
-    // 5. 52-Week Contribution Heatmap
+    // 5. Active-Months Contribution Heatmap
     async function loadContributionHeatmap() {
       const gridEl = document.getElementById('contrib-grid');
       const totalEl = document.getElementById('contrib-total');
@@ -548,10 +548,35 @@
         const res = await fetch('https://github-contributions-api.jogruber.de/v4/jairusjimenez?y=last');
         if (!res.ok) throw new Error('Contrib API error');
         const data = await res.json();
-        const total = data.total?.lastYear ?? 0;
-        totalEl.textContent = `${total} contributions in the last year`;
-
         const days = data.contributions || [];
+
+        // Group days by YYYY-MM and keep only months with >= 1 contribution
+        const monthsMap = new Map();
+        for (const d of days) {
+          const ym = d.date.slice(0, 7);
+          if (!monthsMap.has(ym)) monthsMap.set(ym, { total: 0, days: [] });
+          const entry = monthsMap.get(ym);
+          entry.total += d.count || 0;
+          entry.days.push(d);
+        }
+
+        const activeMonths = Array.from(monthsMap.entries()).filter(([, m]) => m.total > 0);
+        if (activeMonths.length === 0) {
+          totalEl.textContent = 'GitHub @jairusjimenez';
+          gridEl.innerHTML = `<div class="font-mono-tech text-xs text-[var(--muted)] py-2">No recent active months found.</div>`;
+          return;
+        }
+
+        const totalActive = activeMonths.reduce((sum, [, m]) => sum + m.total, 0);
+        const fmtMonth = (ym) => {
+          const [y, m] = ym.split('-');
+          return new Date(Number(y), Number(m) - 1, 1).toLocaleString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
+        };
+        const firstLabel = fmtMonth(activeMonths[0][0]);
+        const lastLabel = fmtMonth(activeMonths[activeMonths.length - 1][0]);
+        const rangeLabel = firstLabel === lastLabel ? firstLabel : `${firstLabel} – ${lastLabel}`;
+        totalEl.textContent = `${totalActive} contributions (${rangeLabel})`;
+
         const levelClasses = [
           'bg-[var(--card)] border border-[var(--border)]/60',
           'bg-[var(--accent)]/30',
@@ -560,14 +585,24 @@
           'bg-[var(--accent)]'
         ];
 
-        // Group into 7-day columns
-        let weeksHtml = '<div class="inline-grid grid-flow-col grid-rows-7 gap-1">';
-        for (const d of days) {
-          const cls = levelClasses[Math.min(4, d.level || 0)];
-          weeksHtml += `<div class="h-2.5 w-2.5 ${cls}" title="${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}"></div>`;
-        }
-        weeksHtml += '</div>';
-        gridEl.innerHTML = weeksHtml;
+        gridEl.innerHTML = `
+          <div class="flex flex-wrap gap-4">
+            ${activeMonths.map(([ym, m]) => `
+              <div class="border border-[var(--border)] bg-[var(--card)] p-3 space-y-2">
+                <div class="flex items-center justify-between gap-4 font-mono-tech text-[11px]">
+                  <span class="font-bold">${fmtMonth(ym)}</span>
+                  <span class="text-[var(--accent)]">${m.total} contribs</span>
+                </div>
+                <div class="inline-grid grid-flow-col grid-rows-7 gap-1">
+                  ${m.days.map(d => {
+                    const cls = levelClasses[Math.min(4, d.level || 0)];
+                    return `<div class="h-3 w-3 ${cls}" title="${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}"></div>`;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
       } catch {
         totalEl.textContent = 'GitHub @jairusjimenez';
         gridEl.innerHTML = `<div class="font-mono-tech text-xs text-[var(--muted)] py-2">Contribution graph unavailable right now. <a href="https://github.com/jairusjimenez" target="_blank" rel="noopener noreferrer" class="underline text-[var(--accent)]">View on GitHub ↗</a></div>`;
